@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>骨折知识库 - 骨科健康科普平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0891b2;
+            --primary-light: #06b6d4;
+            --secondary: #f59e0b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #dc2626;
+            --light-bg: #fafafa;
+            --white: #ffffff;
+            --dark-text: #1f2937;
+            --muted-text: #6b7280;
+            --border: #e5e7eb;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* 导航栏 */
+        nav {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .nav-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted-text);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        /* 容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* 英雄区 */
+        .hero {
+            background: linear-gradient(135deg, #ecf0f1 0%, #e8f4f8 100%);
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .hero-content {
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: var(--dark-text);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--muted-text);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.1);
+        }
+
+        .search-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .search-btn:hover {
+            background: var(--primary-light);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* 快速导航 */
+        .quick-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .quick-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .quick-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .quick-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-text);
+        }
+
+        .quick-card p {
+            font-size: 0.85rem;
+            color: var(--muted-text);
+        }
+
+        /* 主内容区 */
+        main {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .content-section {
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid var(--primary);
+            display: inline-block;
+        }
+
+        .content-section h3 {
+            font-size: 1.1rem;
+            color: var(--dark-text);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .content-section p {
+            margin-bottom: 1rem;
+            color: var(--muted-text);
+            line-height: 1.8;
+        }
+
+        .content-section ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .content-section ul li {
+            margin-bottom: 0.5rem;
+            color: var(--muted-text);
+        }
+
+        .highlight-box {
+            background: rgba(8, 145, 178, 0.05);
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 6px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .card-item {
+            background: var(--light-bg);
+            padding: 1.25rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .card-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .card-item p {
+            font-size: 0.9rem;
+            color: var(--muted-text);
+            margin: 0;
+        }
+
+        /* 侧边栏 */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-card {
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sidebar-title {
+            font-weight: 600;
+            color: var(--dark-text);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .sidebar-list {
+            list-style: none;
+        }
+
+        .sidebar-list li {
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-list a {
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .sidebar-list a:hover {
+            color: var(--primary-light);
+            text-decoration: underline;
+        }
+
+        /* FAQ 样式 */
+        .faq-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background: var(--light-bg);
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            color: var(--dark-text);
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #f0f0f0;
+        }
+
+        .faq-question.active {
+            background: rgba(8, 145, 178, 0.05);
+            color: var(--primary);
+        }
+
+        .faq-icon {
+            font-size: 0.7rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-question.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer.show {
+            max-height: 500px;
+            padding: 1rem;
+            background: var(--white);
+            border-top: 1px solid var(--border);
+            color: var(--muted-text);
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--dark-text);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* 返回顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-light);
+            transform: translateY(-5px);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .back-to-top {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-wrapper container">
+            <a href="#" class="nav-logo">
+                <div class="nav-logo-icon">🦴</div>
+                <span>BoneWise</span>
+            </a>
+            <ul class="nav-links">
+                <a onclick="scrollToSection('overview')">疾病概述</a>
+                <a onclick="scrollToSection('symptoms')">症状识别</a>
+                <a onclick="scrollToSection('risk')">风险因素</a>
+                <a onclick="scrollToSection('recovery')">康复指南</a>
+                <a onclick="scrollToSection('treatment')">治疗方案</a>
+                <a onclick="scrollToSection('faq')">常见问题</a>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>🦴 骨折知识库</h1>
+                <p class="hero-subtitle">全面了解骨折：从症状识别到康复护理的完整指南</p>
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="搜索骨折相关信息...">
+                    <button class="search-btn">搜索</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 快速导航 -->
+    <section class="container">
+        <div class="quick-nav">
+            <div class="quick-card">
+                <span class="quick-icon">🔍</span>
+                <h3>骨折类型</h3>
+                <p>了解不同类型的骨折</p>
+            </div>
+            <div class="quick-card">
+                <span class="quick-icon">⚕️</span>
+                <h3>急救护理</h3>
+                <p>骨折应急处理方法</p>
+            </div>
+            <div class="quick-card">
+                <span class="quick-icon">💪</span>
+                <h3>康复训练</h3>
+                <p>加速恢复的运动方案</p>
+            </div>
+            <div class="quick-card">
+                <span class="quick-icon">🥗</span>
+                <h3>营养支持</h3>
+                <p>促进骨骼愈合的饮食</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主内容 -->
+    <div class="container">
+        <main>
+            <!-- 左侧内容 -->
+            <div class="content">
+                <!-- 疾病概述 -->
+                <section class="content-section" id="overview">
+                    <h2 class="section-title">🏥 疾病概述</h2>
+                    <h3>什么是骨折？</h3>
+                    <p>骨折是指骨的连续性被破坏，从完全断裂到部分断裂。骨折是常见的损伤，可发生于任何年龄，但儿童和老年人更容易发生。根据统计，约占身体伤害的10%左右。</p>
+
+                    <h3>骨折的严重程度</h3>
+                    <div class="highlight-box">
+                        <p>骨折的严重程度取决于多个因素，包括骨折的位置、骨折的类型、患者的年龄和整体健康状况，以及是否涉及神经血管损伤。</p>
+                    </div>
+
+                    <h3>骨折类型分类</h3>
+                    <div class="grid-2">
+                        <div class="card-item">
+                            <h4>完全骨折</h4>
+                            <p>骨完全分离成两个或多个部分，需要立即医疗干预。</p>
+                        </div>
+                        <div class="card-item">
+                            <h4>不完全骨折</h4>
+                            <p>骨部分破裂但未完全分离，有些情况下可以自愈。</p>
+                        </div>
+                        <div class="card-item">
+                            <h4>开放性骨折</h4>
+                            <p>骨折处皮肤破损，骨头可能暴露，感染风险高。</p>
+                        </div>
+                        <div class="card-item">
+                            <h4>闭合性骨折</h4>
+                            <p>皮肤完整，骨折处未与外界相通，相对安全。</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 症状识别 -->
+                <section class="content-section" id="symptoms">
+                    <h2 class="section-title">🔔 症状识别</h2>
+                    <h3>常见症状</h3>
+                    <ul>
+                        <li><strong>疼痛：</strong>通常在受伤时突然出现，并且是严重的。疼痛可能会随着活动而恶化。</li>
+                        <li><strong>肿胀：</strong>受伤区域通常迅速肿胀，有时会在几分钟内出现淤青。</li>
+                        <li><strong>变形：</strong>受伤的肢体可能看起来不正常或处于奇怪的角度。</li>
+                        <li><strong>活动受限：</strong>骨折部位通常无法正常移动或承受重量。</li>
+                        <li><strong>麻木或刺痛感：</strong>可能表明神经或血管受到压迫。</li>
+                        <li><strong>皮肤苍白或冰冷：</strong>表明血液循环受到影响。</li>
+                    </ul>
+
+                    <h3>何时应该寻求医疗帮助？</h3>
+                    <div class="highlight-box">
+                        <p><strong>⚠️ 立即就医：</strong>骨可能暴露、肢体变形、无法活动、严重出血、皮肤苍白发冷、怀疑脊椎损伤。</p>
+                    </div>
+
+                    <h3>自我诊断检查</h3>
+                    <ul>
+                        <li>轻轻按压受伤区域，检查是否有疼痛或压痛</li>
+                        <li>观察是否有明显的肿胀或淤青</li>
+                        <li>检查受伤部位是否能够移动</li>
+                        <li>比较两侧肢体，看是否有明显差异</li>
+                    </ul>
+                </section>
+
+                <!-- 风险因素 -->
+                <section class="content-section" id="risk">
+                    <h2 class="section-title">⚡ 风险因素</h2>
+                    <h3>容易发生骨折的人群</h3>
+                    
+                    <h4>年龄相关风险</h4>
+                    <ul>
+                        <li><strong>儿童：</strong>容易摔倒且骨骼仍在发育中，如果摔倒可能导致骨折。</li>
+                        <li><strong>老年人：</strong>骨密度降低，摔倒风险增加，以及服用某些药物可能导致骨脆性增加。</li>
+                    </ul>
+
+                    <h4>骨健康相关风险</h4>
+                    <ul>
+                        <li><strong>骨质疏松症：</strong>骨密度低，骨脆弱易碎，即使轻微创伤也可能导致骨折。</li>
+                        <li><strong>骨生成不足：</strong>某些条件导致骨形成不足，如维生素D缺乏。</li>
+                        <li><strong>关节炎：</strong>关节的炎症可能导致骨质流失。</li>
+                    </ul>
+
+                    <h4>生活方式风险</h4>
+                    <ul>
+                        <li>从事高风险运动（如滑雪、摩托车运动）</li>
+                        <li>缺乏运动导致肌肉弱化</li>
+                        <li>不足的钙和维生素D摄入</li>
+                        <li>过量饮酒或吸烟</li>
+                        <li>使用某些影响平衡的药物</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <p><strong>预防提示：</strong>通过运动增强肌肉力量、摄入充足钙质、避免跌倒风险等措施可以显著降低骨折风险。</p>
+                    </div>
+                </section>
+
+                <!-- 康复指南 -->
+                <section class="content-section" id="recovery">
+                    <h2 class="section-title">💪 康复指南</h2>
+                    <h3>骨折愈合阶段</h3>
+                    
+                    <h4>第一阶段：炎症期（0-3天）</h4>
+                    <p>受伤区域会出现明显肿胀、瘀伤和疼痛。此时应该：</p>
+                    <ul>
+                        <li>使用冰敷减轻肿胀（每次15-20分钟，每天4-8次）</li>
+                        <li>抬高受伤肢体</li>
+                        <li>使用支架或绷带固定</li>
+                        <li>服用医生开的止痛药</li>
+                    </ul>
+
+                    <h4>第二阶段：修复期（1-6周）</h4>
+                    <p>身体开始形成愈合组织。此时：</p>
+                    <ul>
+                        <li>遵循医生的固定计划（通常需要石膏或支架）</li>
+                        <li>进行指导下的温和运动</li>
+                        <li>保持绷带或石膏清洁干燥</li>
+                        <li>逐步增加活动范围</li>
+                    </ul>
+
+                    <h4>第三阶段：重塑期（6周-数月）</h4>
+                    <p>骨骼继续加强，进行更积极的康复：</p>
+                    <ul>
+                        <li>物理治疗和康复运动</li>
+                        <li>逐步增加承重能力</li>
+                        <li>肌肉力量训练</li>
+                        <li>恢复日常活动</li>
+                    </ul>
+
+                    <h3>康复运动（需在医生指导下进行）</h3>
+                    <div class="grid-2">
+                        <div class="card-item">
+                            <h4>范围运动</h4>
+                            <p>缓慢地在不感到疼痛的范围内移动受伤部位。</p>
+                        </div>
+                        <div class="card-item">
+                            <h4>肌肉力量锻炼</h4>
+                            <p>使用轻量级的抵抗来重建肌肉力量。</p>
+                        </div>
+                        <div class="card-item">
+                            <h4>平衡训练</h4>
+                            <p>帮助恢复稳定性，特别是对下肢骨折。</p>
+                        </div>
+                        <div class="card-item">
+                            <h4>耐力锻炼</h4>
+                            <p>逐步增加活动持续时间和强度。</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 治疗方案 -->
+                <section class="content-section" id="treatment">
+                    <h2 class="section-title">⚕️ 治疗方案</h2>
+                    <h3>医疗诊断</h3>
+                    <p>医生可能使用以下方法诊断骨折：</p>
+                    <ul>
+                        <li><strong>X光：</strong>最常见的诊断方法，可以清楚地显示骨折的位置和严重程度。</li>
+                        <li><strong>CT扫描：</strong>提供更详细的图像，用于复杂骨折。</li>
+                        <li><strong>MRI：</strong>用于检查软组织损伤和诊断应力骨折。</li>
+                        <li><strong>身体检查：</strong>医生检查肿胀、压痛和活动范围。</li>
+                    </ul>
+
+                    <h3>治疗选择</h3>
+                    <h4>保守治疗</h4>
+                    <p>对于大多数简单骨折：</p>
+                    <ul>
+                        <li>固定（石膏、支架或夹板）</li>
+                        <li>使用拐杖或拐杖辅助行走</li>
+                        <li>物理治疗</li>
+                        <li>定期复查X光监测愈合进度</li>
+                    </ul>
+
+                    <h4>手术治疗</h4>
+                    <p>对于严重或复杂骨折可能需要手术：</p>
+                    <ul>
+                        <li><strong>开放复位内固定（ORIF）：</strong>使用金属板、螺钉或髓内钉固定骨头。</li>
+                        <li><strong>闭合复位经皮穿针：</strong>通过皮肤进针固定骨头，伤口更小。</li>
+                        <li><strong>牵引：</strong>对于某些类型的骨折，使用牵引装置使骨头对齐。</li>
+                        <li><strong>关节置换：</strong>对于严重的关节损伤。</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <p><strong>重要提示：</strong>治疗计划应由医疗专业人士根据骨折的具体情况制定。不要自行尝试复位骨折，这可能导致进一步的伤害。</p>
+                    </div>
+                </section>
+
+                <!-- 常见问题 -->
+                <section class="content-section" id="faq">
+                    <h2 class="section-title">❓ 常见问题</h2>
+                    <div class="faq-section">
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                <span>骨折需要多久才能愈合？</span>
+                                <span class="faq-icon">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                愈合时间取决于骨折的类型、位置和患者年龄。简单骨折通常需要4-6周，复杂骨折可能需要3-6个月甚至更长时间。老年人通常愈合时间更长。定期复查X光以监测愈合进度。
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                <span>骨折期间可以洗澡吗？</span>
+                                <span class="faq-icon">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                如果您戴着石膏或绷带，需要保持其干燥。可以用防水套套住石膏洗澡。如果使用可拆卸支架，根据医生指示可能可以拆下洗澡。始终遵循医生的具体建议。
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                <span>骨折期间应该避免什么活动？</span>
+                                <span class="faq-icon">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                避免任何可能导致进一步伤害的活动，包括高冲击运动、举重、以及对受伤区域造成压力的活动。遵循医生的活动限制建议。康复的不同阶段有不同的限制，应逐步恢复活动。
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                <span>骨折后会有后遗症吗？</span>
+                                <span class="faq-icon">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                大多数骨折预后良好，特别是如果及时获得适当的医疗护理。可能的并发症包括感染（开放性骨折）、神经或血管损伤、以及关节的长期僵硬。适当的康复可以最小化这些风险。
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                <span>营养如何帮助骨折愈合？</span>
+                                <span class="faq-icon">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                钙、维生素D、蛋白质和锌对骨愈合至关重要。增加这些营养物质的摄入可以加快愈合过程。良好的营养支持包括乳制品、绿叶蔬菜、鱼、坚果和豆类。咨询营养师制定适当的饮食计划。
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                <span>什么是应激性骨折？</span>
+                                <span class="faq-icon">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                应激性骨折是由于重复性压力而不是单一创伤导致的微小裂纹。常见于运动员。症状包括逐渐增加的疼痛。治疗通常包括减少活动和适当的休息。早期识别和治疗可以防止更严重的骨折。
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 右侧栏 -->
+            <aside class="sidebar">
+                <!-- 快速导航 -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">📖 内容导航</div>
+                    <ul class="sidebar-list">
+                        <li><a onclick="scrollToSection('overview')">疾病概述</a></li>
+                        <li><a onclick="scrollToSection('symptoms')">症状识别</a></li>
+                        <li><a onclick="scrollToSection('risk')">风险因素</a></li>
+                        <li><a onclick="scrollToSection('recovery')">康复指南</a></li>
+                        <li><a onclick="scrollToSection('treatment')">治疗方案</a></li>
+                        <li><a onclick="scrollToSection('faq')">常见问题</a></li>
+                    </ul>
+                </div>
+
+                <!-- 应急指南 -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">🚨 应急指南</div>
+                    <div style="background: rgba(220, 38, 38, 0.05); padding: 1rem; border-radius: 8px; border-left: 3px solid var(--danger);">
+                        <p style="font-weight: 600; color: var(--danger); margin-bottom: 0.5rem;">RICE 原则：</p>
+                        <ul style="font-size: 0.85rem; color: var(--muted-text); list-style-position: inside;">
+                            <li><strong>R</strong>est - 休息</li>
+                            <li><strong>I</strong>ce - 冰敷</li>
+                            <li><strong>C</strong>ompression - 压迫</li>
+                            <li><strong>E</strong>levation - 抬高</li>
+                        </ul>
+                        <p style="margin-top: 1rem; font-weight: 600; color: var(--danger);">严重骨折立即拨打 120!</p>
+                    </div>
+                </div>
+
+                <!-- 健康指标 -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">📊 骨骼健康指标</div>
+                    <div style="display: grid; gap: 0.75rem; font-size: 0.85rem;">
+                        <div style="padding: 0.75rem; background: var(--light-bg); border-radius: 6px;">
+                            <p style="color: var(--muted-text); margin-bottom: 0.25rem;">✓ 钙摄入量</p>
+                            <p style="font-weight: 600;">1000-1200 mg/天</p>
+                        </div>
+                        <div style="padding: 0.75rem; background: var(--light-bg); border-radius: 6px;">
+                            <p style="color: var(--muted-text); margin-bottom: 0.25rem;">✓ 维生素D</p>
+                            <p style="font-weight: 600;">600-800 IU/天</p>
+                        </div>
+                        <div style="padding: 0.75rem; background: var(--light-bg); border-radius: 6px;">
+                            <p style="color: var(--muted-text); margin-bottom: 0.25rem;">✓ 蛋白质摄入</p>
+                            <p style="font-weight: 600;">0.8-1.0 g/kg体重</p>
+                        </div>
+                        <div style="padding: 0.75rem; background: var(--light-bg); border-radius: 6px;">
+                            <p style="color: var(--muted-text); margin-bottom: 0.25rem;">✓ 运动时间</p>
+                            <p style="font-weight: 600;">每周150分钟</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 预防检查清单 -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">✅ 骨健康检查清单</div>
+                    <ul class="sidebar-list">
+                        <li>✓ 定期检查骨密度（DEXA扫描）</li>
+                        <li>✓ 保持正常体重</li>
+                        <li>✓ 进行规则运动</li>
+                        <li>✓ 避免跌倒风险</li>
+                        <li>✓ 限制酒精和咖啡因</li>
+                        <li>✓ 戒烟</li>
+                        <li>✓ 穿着防护装备运动</li>
+                    </ul>
+                </div>
+
+                <!-- 资源链接 -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">🔗 有用资源</div>
+                    <ul class="sidebar-list">
+                        <li><a href="#">骨骼健康基金会</a></li>
+                        <li><a href="#">骨折患者康复社区</a></li>
+                        <li><a href="#">物理治疗指南</a></li>
+                        <li><a href="#">营养咨询服务</a></li>
+                        <li><a href="#">骨科医生查询</a></li>
+                    </ul>
+                </div>
+
+                <!-- 免责声明 -->
+                <div class="sidebar-card" style="background: rgba(245, 158, 11, 0.05); border-left: 3px solid var(--warning);">
+                    <div class="sidebar-title">⚠️ 免责声明</div>
+                    <p style="font-size: 0.8rem; color: var(--muted-text);">
+                        本网站提供的信息仅供教育和参考之用，不应视为医疗建议。如有任何骨折症状或健康问题，请咨询医疗专业人士。不要延迟或避免专业医疗治疗。
+                    </p>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>关于我们</h4>
+                    <ul>
+                        <li><a href="#">关于本平台</a></li>
+                        <li><a href="#">医学顾问</a></li>
+                        <li><a href="#">联系我们</a></li>
+                        <li><a href="#">合作机构</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>学习资源</h4>
+                    <ul>
+                        <li><a href="#">骨折介绍</a></li>
+                        <li><a href="#">症状检查表</a></li>
+                        <li><a href="#">治疗指南</a></li>
+                        <li><a href="#">康复训练</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>求助信息</h4>
+                    <ul>
+                        <li><a href="#">医生查询</a></li>
+                        <li><a href="#">医院导航</a></li>
+                        <li><a href="#">紧急服务</a></li>
+                        <li><a href="#">康复中心</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BoneWise 骨折知识库。版权所有。| <a href="#" style="color: var(--primary-light);">隐私政策</a> | <a href="#" style="color: var(--primary-light);">使用条款</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <div class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</div>
+
+    <script>
+        // 返回顶部按钮
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 平滑滚动到指定区域
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                // 更新导航栏活动状态
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            }
+        }
+
+        // FAQ 折叠/展开
+        function toggleFAQ(element) {
+            const question = element;
+            const answer = question.nextElementSibling;
+            
+            question.classList.toggle('active');
+            
+            if (answer.classList.contains('show')) {
+                answer.classList.remove('show');
+            } else {
+                answer.classList.add('show');
+            }
+        }
+
+        // 搜索功能
+        document.querySelector('.search-btn').addEventListener('click', () => {
+            const searchTerm = document.querySelector('.search-input').value;
+            if (searchTerm) {
+                console.log('搜索：', searchTerm);
+                alert('搜索功能：搜索"' + searchTerm + '"');
+            }
+        });
+
+        document.querySelector('.search-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                document.querySelector('.search-btn').click();
+            }
+        });
+
+        // 导航链接滚动时更新活动状态
+        window.addEventListener('scroll', () => {
+            const sections = ['overview', 'symptoms', 'risk', 'recovery', 'treatment', 'faq'];
+            let currentSection = 'overview';
+
+            sections.forEach(sectionId => {
+                const element = document.getElementById(sectionId);
+                if (element && element.offsetTop <= window.pageYOffset + 200) {
+                    currentSection = sectionId;
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.textContent.includes(
+                    currentSection === 'overview' ? '疾病概述' :
+                    currentSection === 'symptoms' ? '症状识别' :
+                    currentSection === 'risk' ? '风险因素' :
+                    currentSection === 'recovery' ? '康复指南' :
+                    currentSection === 'treatment' ? '治疗方案' :
+                    '常见问题'
+                )) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
